@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert your Python code to C and see the environmental benefits.">
+    <title>GreenCode Converter</title>
+    <!-- Fonts: Outfit for Display, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- highlight.js for syntax highlighting (Atom One Dark is good for this theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <!-- Background Animated Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    
+    <div class="main-wrapper">
+        <header>
+            <div class="header-badge">Eco-Optimized Code</div>
+            <h1><i class="fa-solid fa-leaf text-accent"></i> GreenCode</h1>
+            <p>Convert Python to C and discover your energy savings footprint instantly.</p>
+        </header>
+
+        <div id="alert-box" class="alert hidden">
+            <span id="alert-message"></span>
+            <button onclick="document.getElementById('alert-box').classList.add('hidden')" aria-label="Close Alert">&times;</button>
+        </div>
+
+        <div class="editor-container">
+            <!-- Python Panel -->
+            <div class="editor-panel glass-panel">
+                <div class="panel-header">
+                    <div class="mac-buttons">
+                        <span class="mac-btn close"></span>
+                        <span class="mac-btn minimize"></span>
+                        <span class="mac-btn maximize"></span>
+                    </div>
+                    <span class="panel-title"><i class="fa-brands fa-python"></i> Python Input</span>
+                </div>
+                <div class="code-wrapper">
+                    <textarea id="python-code" spellcheck="false"
+                        placeholder="# Write your Python code here...&#10;def add(a, b):&#10;    return a + b&#10;&#10;x = 5&#10;y = 10&#10;print(add(x, y))"></textarea>
+                </div>
+            </div>
+
+            <!-- C Output Panel -->
+            <div class="editor-panel glass-panel">
+                <div class="panel-header">
+                    <div class="mac-buttons">
+                        <span class="mac-btn close"></span>
+                        <span class="mac-btn minimize"></span>
+                        <span class="mac-btn maximize"></span>
+                    </div>
+                    <span class="panel-title"><i class="fa-solid fa-c"></i> C Output</span>
+                </div>
+                <div class="code-wrapper">
+                    <pre><code id="c-code" class="language-c">// Optimized C code will appear here...</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <button id="convert-btn" class="glow-btn" onclick="convertCode()">
+                <i class="fa-solid fa-bolt"></i> <span class="btn-text">Convert & Analyze</span>
+            </button>
+        </div>
+
+        <!-- ── Carbon Emission Calculation (GSF) ───────────────────────── -->
+        <div class="dashboard glass-panel hidden" id="carbon-dashboard">
+            <h2><i class="fa-solid fa-smog"></i> Carbon Impact Analysis</h2>
+            <p class="gsf-formula-tag">Calculated using <span class="formula-badge">C = E × I</span> Green Software Foundation Standard</p>
+
+            <!-- Stat cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper fire-wrapper">
+                        <i class="fa-solid fa-fire stat-icon fire-icon"></i>
+                    </div>
+                    <div class="stat-value" id="carbon-original">-</div>
+                    <div class="stat-label">Original Emission</div>
+                    <div class="stat-subtext">Python (gCO₂e)</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper seedling-wrapper">
+                        <i class="fa-solid fa-seedling stat-icon seedling-icon"></i>
+                    </div>
+                    <div class="stat-value" id="carbon-optimized">-</div>
+                    <div class="stat-label">Optimized Emission</div>
+                    <div class="stat-subtext">C Code (gCO₂e)</div>
+                </div>
+                
+                <div class="stat-card highlight-card">
+                    <div class="stat-icon-wrapper reduction-wrapper">
+                        <i class="fa-solid fa-arrow-trend-down stat-icon reduction-icon"></i>
+                    </div>
+                    <div class="stat-value highlight-text" id="carbon-reduction">-</div>
+                    <div class="stat-label">Total Reduction</div>
+                    <div class="stat-subtext">Percentage saved</div>
+                </div>
+            </div>
+
+            <!-- Step-by-step breakdown -->
+            <div class="carbon-breakdown" id="carbon-breakdown">
+                <h3><i class="fa-solid fa-list-ol"></i> Calculation Breakdown</h3>
+                <div class="breakdown-grid">
+                    <div class="breakdown-col original-bg">
+                        <div class="breakdown-title original-title"><i class="fa-brands fa-python"></i> Python Profiling</div>
+                        <div class="breakdown-steps" id="breakdown-original">
+                            <div class="step"><span class="step-label">Energy</span><span class="step-value" id="orig-joules">—</span></div>
+                            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="step"><span class="step-label">Converted</span><span class="step-value" id="orig-kwh">—</span></div>
+                            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="step"><span class="step-label">Carbon</span><span class="step-value" id="orig-co2">—</span></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-col optimized-bg">
+                        <div class="breakdown-title optimized-title"><i class="fa-solid fa-c"></i> C Profiling</div>
+                        <div class="breakdown-steps" id="breakdown-optimized">
+                            <div class="step"><span class="step-label">Energy</span><span class="step-value" id="opt-joules">—</span></div>
+                            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="step"><span class="step-label">Converted</span><span class="step-value" id="opt-kwh">—</span></div>
+                            <div class="step-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="step"><span class="step-label">Carbon</span><span class="step-value" id="opt-co2">—</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="gsf-explanation">
+                <i class="fa-solid fa-circle-info"></i>
+                CO₂ emissions are calculated using the <strong>Green Software Foundation</strong> formula
+                (<code>C&nbsp;=&nbsp;E&nbsp;×&nbsp;I</code>), where <em>I&nbsp;=&nbsp;400&nbsp;gCO₂e/kWh</em>.
+            </p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

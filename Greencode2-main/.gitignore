@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions / Compiled objects
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+
+# IDEs
+.vscode/
+.idea/
+
+# Scratch/Test files
+test*.py
+test*.c
+test*.exe
+test*.txt
